@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#081422"><title>Stock Monitor · OneDrive v4.1</title>
+<style>
+
+:root{--bg:#07111f;--surface:#101e31;--surface2:#14263d;--stroke:#253b54;--text:#eef5ff;--muted:#93a8be;--accent:#69dbce;--gain:#ff788e;--loss:#83acff;--radius:16px;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,"Noto Sans KR",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.app{max-width:800px;margin:auto;min-height:100vh;padding:0 14px calc(95px + env(safe-area-inset-bottom))}.topbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(7,17,31,.95);backdrop-filter:blur(12px);margin:0 -14px;padding:16px 17px 13px;border-bottom:1px solid var(--stroke)}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:10px;color:var(--accent);font-weight:800}.brand{font-weight:840;font-size:19px;letter-spacing:-.6px}.chip{border:1px solid #315e61;background:#112d34;color:#80e4d5;border-radius:999px;font-size:11px;font-weight:700;padding:5px 9px}.topright{display:flex;align-items:center;gap:8px}.section{padding-top:18px}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.heading h2{font-size:16px;margin:0;letter-spacing:-.35px}.hint{color:var(--muted);font-size:12px}.card{background:linear-gradient(140deg,#14283c,#0c192b);border:1px solid var(--stroke);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 8px 30px rgba(0,0,0,.09)}.hero{background:linear-gradient(120deg,#133548,#0c1a2b 65%);border-color:#245666}.hero .big{font-size:29px;letter-spacing:-1.2px;font-weight:850;margin:7px 0}.label{font-size:11px;color:var(--muted);letter-spacing:.05px}.summaryline{display:flex;justify-content:space-between;gap:10px;padding-top:8px}.summaryline strong{font-size:13px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini{padding:13px;margin:0;min-height:95px}.mini .value{font-size:18px;font-weight:800;margin-top:7px;overflow-wrap:anywhere}.gain{color:var(--gain)!important}.loss{color:var(--loss)!important}.muted{color:var(--muted)!important}.accent{color:var(--accent)!important}.note{border-left:3px solid var(--accent);padding:9px 11px;color:#b3c9dc;background:#102838;border-radius:4px 9px 9px 4px;font-size:12px}.stock{width:100%;text-align:left;display:block;color:inherit;margin-bottom:10px}.stock:hover{border-color:#46748b}.stock-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.ticker{font-size:17px;font-weight:850}.name{color:var(--muted);font-size:12px}.stockstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}.stockstats .value{font-size:14px;font-weight:750;overflow-wrap:anywhere}.tag{display:inline-flex;font-size:10px;font-weight:800;border-radius:5px;padding:2px 6px;color:#9dc2d0;background:#20394c}.mutedline{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:9px}.flex{display:flex;gap:8px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--surface2);color:var(--text);border:1px solid var(--stroke);border-radius:11px;padding:10px 13px;font-weight:750;min-height:42px}.btn.primary{background:var(--accent);color:#09242b;border-color:var(--accent)}.btn.soft{background:#173543;color:#9bf0e2;border-color:#285b64}.btn.danger{color:#ff8fa2;border-color:#754454}.btn.sm{font-size:12px;padding:7px 9px;min-height:34px}.btn.block{width:100%}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.form{display:grid;gap:12px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:650}.field input,.field select,.field textarea{width:100%;background:#0a1727;border:1px solid #36516a;border-radius:11px;min-height:45px;padding:10px 11px;color:var(--text);font-size:15px}.field input::placeholder,.field textarea::placeholder{color:#647e97}.field small{color:var(--muted);font-size:11px;display:block;margin-top:3px}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.split3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bottom{position:fixed;z-index:8;bottom:0;left:0;right:0;display:flex;justify-content:center;background:rgba(8,18,31,.97);border-top:1px solid var(--stroke);padding:5px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.bottom-inner{display:flex;width:min(800px,100%);justify-content:space-around}.nav{flex:1;background:transparent;border:0;color:#839bb3;display:flex;flex-direction:column;gap:2px;align-items:center;padding:5px;min-height:54px;font-size:11px;font-weight:700}.nav .symbol{font-size:21px;line-height:24px}.nav.active{color:var(--accent)}.tab{display:none}.tab.active{display:block}.empty{padding:32px 16px;text-align:center;color:var(--muted);border:1px dashed #36516a;border-radius:15px}.empty .sym{font-size:30px;margin-bottom:9px}.divide{border:0;border-top:1px solid var(--stroke);margin:14px 0}.detailtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.smallrow{display:flex;justify-content:space-between;gap:10px;padding:5px 0;color:var(--muted);font-size:12px}.smallrow b{color:var(--text);font-weight:650}.lot{background:#0d1b2d;border:1px solid #244055;border-radius:12px;padding:13px;margin:9px 0}.lot .lot-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.lot-name{font-weight:800}.history{margin:9px 0 0 0;border-top:1px dashed #33516a;padding-top:8px}.history .item{font-size:11px;color:#b8cadd;padding:4px 0}.newsitem{padding:12px;border:1px solid var(--stroke);border-radius:12px;margin:10px 0;background:#0c1b2e}.newsitem h3{font-size:14px;line-height:1.45;margin:5px 0}.newsitem .date{color:var(--muted);font-size:11px}.newsitem p{font-size:12px;color:#bcd0e2;margin:8px 0;white-space:pre-wrap}.newsitem .impact{font-size:11px;color:#95dfcc}.pillrow{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0}.pill{border:1px solid #31506a;padding:5px 10px;border-radius:999px;background:#13273b;color:var(--muted);font-size:12px}.pill.active{border-color:var(--accent);color:var(--accent);background:#13343c}dialog{position:fixed;width:calc(100% - 24px);max-width:540px;max-height:87vh;border:1px solid #42617b;padding:0;border-radius:18px;background:#0c1727;color:var(--text);box-shadow:0 22px 90px #000a;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.8)}.dlg-head{position:sticky;top:0;z-index:1;background:#0c1727;border-bottom:1px solid var(--stroke);display:flex;justify-content:space-between;align-items:center;padding:13px 16px}.dlg-content{padding:16px}.toast{position:fixed;z-index:30;bottom:90px;left:50%;transform:translateX(-50%);max-width:90%;background:#224b52;border:1px solid #6bd3c5;color:#e7fff7;border-radius:12px;padding:11px 15px;font-weight:650;box-shadow:0 8px 30px #0008;display:none;text-align:center}.tiny{font-size:11px}.alert{color:#ffc4cd;font-size:12px;padding:10px;border:1px solid #914953;background:#392230;border-radius:10px}.stbar{display:flex;align-items:center;justify-content:space-between;gap:7px}.toggle{font-size:12px;font-weight:700;padding:4px 7px;border-radius:6px;color:#8de5d8;background:#12313d}.separator{border-top:1px solid #223b53;margin:12px 0}.nowrap{white-space:nowrap}.stretch{flex:1}footer{color:#6e839c;font-size:10px;padding:15px 0 7px;text-align:center}input[type=file]{background:var(--surface2);padding:9px}.warning{color:#f7c88b;font-size:12px}.hide{display:none!important}@media(min-width:700px){.app{padding:0 24px 100px}.topbar{margin:0 -24px;padding:18px 24px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.columns>.card{margin:0}}@media(max-width:360px){.stockstats .value{font-size:12px}.split{grid-template-columns:1fr}.hero .big{font-size:24px}}
+
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 6px}.quick-actions .btn{min-width:0;padding:10px 7px;font-size:13px}.quick-status{color:var(--muted);font-size:11px;line-height:1.5;margin:0 0 15px;padding:0 2px}@media(max-width:335px){.quick-actions .btn{font-size:12px;padding:8px 4px}}
+</style><link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAG40lEQVR4nO3dMU4cSRTG8cdqJceOHBAQEYPQigP4AgQQcQyyOQEZxyCCgAvsAdAKDTHRBhP4FHbiws1QM13dXVXvVb3/T1ppheyZlvm+etUN3XPw5evRTwGc+kv7AABNFACuUQC4RgHg2t/aB5Di5PJK+xAw0+vjg/Yh7HVg7SpQLOxvzy8KR4Icjs/PPn3NUilMFGAYesLev2EptMugWoAQfELvVyiDVhFUCkDwsU2rCFULQPAxpnYRqhSA4GOqWkUoXoCTyyuCj9mOz8+KlqBYAVj1kUvJaVCkAKz6KKHENMj+qxCEH6W8Pb9k/62ArAUg/CgtdwmyFYDwo5acJchSAMKP2nKVYHEBCD+05CjBogIQfmhbWoLZBSD8sGJJCWYVgPDDmrkl4JZIuDa5AKz+sGrOFJhUAMIP66aWgC0QXEsuAKs/WjFlCjAB4FpSAVj90ZrUKcAEgGujBWD1R6tSpgATAK7tLQCrP1o3NgWYAHCNAsC1nQVg+4Ne7NsGMQHgGgWAaxQArlEAuBYtACfA6M2uE2EmAFyjAHCNAsA1CgDXKABca+KT4tGH///79/3/j/75rngkf1AAFDcM/vbXtIvAFghFXT/daR/CXhQAxVw/3cnt4enePxObDjWxBUJ21lf9ISYAsmop/CJMAGSyK/irzXrvNkj7JJgCYJHWVvxtFACzpYZ/tVmLiHyYBNorf0ABMNncVX+1Wcv9xU3mo1mGAmCSueG3FvyAAiDJkr2+1fCLUACM6DX4AQXATr1td2IoAD7pfdUfogD4wMOqP0QBICK+Vv0hCuCc1+AHFMAxb9udGArgkPdVf4gCOMOq/xEFcIJVP44CdI7g70cBOsZ2ZxwF6BCrfjoK0JHhExbCTSipvAU/oAAdiD1aJNx9lVIEr+EXoQCueQ5+QAEaN/ZgqdvD009TgOD/wXOBnCH8HzEBGjblag/Bj2MCNCqEf+wk1+KTGCyhAA1i5c+HAnRgtVl/mgSrzdrMw6cs4xygMftW/2EJWPnTMAEakrr1IfzpKEBnCP80FKARrT+F2SoK0AC2PuVQAOMIf1kUAK5RAMNY/cujAEYR/jooQMMI/3IUwCAuedZDAYxh61MXBTCE8NdHAeAaBTCC1V8HBTCA8OuhAI0g/GVQAGVc8tTl6o6w66e79yemiYj6LYNsffS5KUDsAVLhaxpFIPw2uNgCjYWNbYhf3Rdge9sTc3t4WrUErP52dLsFmhPo8HdKBo/w29LlBFi6ml8/3aluiwh/Pd0VIBbclMcHpr7WEpxr2NNVAUoELNc0YOtjUzfnAGMBC6v88IR4yscILTk/IPx2dVGAKSv01M/Oir0XQe1H0wXI8TGgpa8Wsfrb1uw5QK7PwL2/uJkdvrHzA8JvX5MFKPEB0EtCyOfytqu5ApT89POc04BLnm1o6hygZPhjf37J+cGU94GeZiZArfDn+Lu3h6fv/+V+beRlfgJoBD/2OinHEQv8lE9sR32mJ4B2+LdfM3epoM9sASyFP+X1U37let/fhw6TBbAa/uH7zHkvwm+PuQJYD//2exLqtpkqQEvh337/sZNc7RvwEWfiKlCrwR+6v7iR28iN97BNvQDb9+ymXi60FP4grPLDJ1Cw8tumWoDYo0pSrptbDP8QoW+HqXOAFNbDj7aoFSC2+g/FrqsTfuTWzAQg/ChB/SR4DMFHSWoTYOxEcbVZE34UZ3YLRPhRg+oWiOvm0GbiHIDQQ4vZLRBQAwWAaxQArlEAuEYB4BoFgGsUAK5RALhGAeAaBYBrFACuUQC4RgHgGgWAaxQArlEAuEYB4JqJO8KGvh1+0z4EFPBj80P7EKJMTQDC3y+r31szBbD6D4R8LH6PowV4fXyQ4/Oz2scCFHN8fiavjw+fvm5mAgAaKABcowBwjQLAtZ0FqH0ibPU6MfLR+h7vOgEWMTYBKEG/rH5vzf0k2Oo/FPq0dwLw8wC0bt/2R8TYFgiobbQATAG0amz1F2ECwLmkAjAF0JqU1V+ECQDnkgvAFEArUld/ESYAnJtUAKYArJuy+ovMmACUAFZNDb8IWyA4N6sATAFYM2f1F1kwASgBrJgbfpGFWyBKAG1Lwi+S4RyAEkDL0vCLZDoJpgSoLUf4RTJeBaIEqCVX+EUyXwalBCgtZ/hFCvwcgBKglNzhFxE5+PL16GfWV/zt5PJKRETenl9KvDwcCQtq7vCLFCxAcHJ5RQkwW4lVf6h4AUSYBpiu5Ko/VKUAAUXAmFrBD6oWIKAI2FY7+IFKAQKKAK3gB6oFCEIRRCiDB8PL5FrBD0wUYGhYhoBStCv2MyHt0A+ZK0BMrBRog6WwxzRRAKAUbomEaxQArlEAuPYLjwzYZ58gBzcAAAAASUVORK5CYII="></head>
+<body><div class="app"><header class="topbar"><div><div class="eyebrow">Personal Portfolio</div><div class="brand">📊 Stock Monitor <span style="color:var(--accent)">Mobile</span></div></div><div class="topright"><span class="chip">OneDrive · v4.1</span></div></header>
+<main>
+<section id="tab-home" class="tab active"><div class="section"><div class="heading"><h2>내 포트폴리오</h2><button class="btn sm" onclick="switchTab('prices')">현재가 입력 ↗</button></div>
+<!-- v4.1: 자주 쓰는 버튼을 메인에서 바로 사용할 수 있게 추가 -->
+<div class="quick-actions" aria-label="빠른 작업">
+  <button class="btn primary" id="quickSaveBtn" type="button" onclick="quickSaveNow()">💾 지금 저장</button>
+  <button class="btn soft" id="quickNewsBtn" type="button" onclick="quickUpdateNews()">↻ 뉴스 업데이트</button>
+</div>
+<div id="quickSaveStatus" class="quick-status" role="status">매수·매도 기록은 자동 저장됩니다. OneDrive는 로그인 후 동기화됩니다.</div>
+<div id="summary"></div><div class="heading" style="margin-top:20px"><h2>보유·거래 종목</h2><button class="btn sm soft" onclick="switchTab('buy')">＋ 매수 추가</button></div><div id="stocks"></div></div></section>
+<section id="tab-buy" class="tab"><div class="section"><div class="heading"><h2>매수 회차 등록</h2><span class="tag">로컬 즉시 저장 + OneDrive 연결 시 동기화</span></div><div class="card"><form id="buyForm" class="form"><div class="split"><div class="field"><label>시장</label><select id="buyMarket"><option value="US">🇺🇸 미국</option><option value="KOSPI">🇰🇷 코스피</option><option value="KOSDAQ">🇰🇷 코스닥</option></select></div><div class="field"><label>매수 날짜</label><input id="buyDate" type="date" required></div></div><div class="field"><label>회사명 검색 (간편 목록)</label><input id="buySearch" list="tickerOptions" placeholder="로켓랩, 애플, 삼성전자" autocomplete="off"><datalist id="tickerOptions"></datalist><small>목록에 없으면 아래 종목코드를 직접 입력하세요.</small></div><div class="split"><div class="field"><label>종목코드 *</label><input id="buyTicker" required placeholder="RKLB / 005930" autocapitalize="characters"></div><div class="field"><label>회사명</label><input id="buyName" placeholder="Rocket Lab"></div></div><div class="split"><div class="field"><label>매수 수량 *</label><input id="buyQty" type="number" min="0.000001" step="any" inputmode="decimal" required placeholder="10"></div><div class="field"><label>주당 매수가 *</label><input id="buyPrice" type="number" min="0.000001" step="any" inputmode="decimal" required placeholder="70"></div></div><div class="split"><div class="field"><label>매수 수수료 (선택)</label><input id="buyFee" type="number" min="0" step="any" inputmode="decimal" value="0"></div><div class="field" id="buyFxWrap"><label>당시 적용 환율 (원/USD)</label><input id="buyFx" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="예: 1350"><small>실제 적용 환율 입력, 모르면 비워두세요.</small></div></div><button class="btn primary block" type="submit">＋ 매수 기록 저장</button></form></div><div class="note">수수료는 매수 통화 기준(미국 USD, 한국 KRW)으로 입력해. 미국 주식은 매수 당시 환율이 없으면 원화 기준 손익을 계산하지 않아.</div></div></section>
+<section id="tab-prices" class="tab"><div class="section"><div class="heading"><h2>현재가·환율</h2><span class="tag">미입력 시 손익 미계산</span></div><div class="card"><div class="field"><label>현재 원·달러 환율 (KRW/USD, 수동)</label><input id="currentFx" type="number" step="any" min="0" inputmode="decimal" placeholder="현재 환율 입력"></div><div class="hint" style="margin-top:7px">자동 실시간 시세 기능은 아직 없어. 증권사 앱에서 확인한 현재가·환율을 입력해 줘.</div><button class="btn primary block" style="margin-top:12px" onclick="saveCurrentFx()">현재 환율 저장</button></div><div id="priceList"></div><p class="hint">현재가를 입력하지 않은 종목은 평가손익 대신 '시세 미입력'으로 표시해. 이전 가격은 직접 수정하기 전까지 남아 있어.</p></div></section>
+<section id="tab-news" class="tab"><div class="section"><div class="heading"><h2>내 종목 뉴스</h2><button class="btn sm soft" id="refreshNewsBtn" onclick="updateNews(true)">↻ 뉴스 업데이트</button></div><div class="note">기사 제목·RSS 발췌와 원문 링크를 제공해. 전문을 읽은 AI 요약은 아니야. RSS 조회는 무료 외부 중계 서비스에 의존해 실패할 수 있어.</div><div id="newsStatus" class="hint" style="margin:10px 0"></div><div id="newsQueryLinks"></div><div class="pillrow"><button class="pill active" data-cat="전체" onclick="setNewsCat('전체')">전체</button><button class="pill" data-cat="기업 직접" onclick="setNewsCat('기업 직접')">기업 직접</button><button class="pill" data-cat="산업·경쟁" onclick="setNewsCat('산업·경쟁')">산업·경쟁</button><button class="pill" data-cat="거시경제" onclick="setNewsCat('거시경제')">거시경제</button></div><div id="newsList"></div></div></section>
+<section id="tab-settings" class="tab"><div class="section"><div class="heading"><h2>데이터·설정</h2></div><div class="card" id="onedriveCard">
+  <h3 style="margin:0 0 8px">☁ OneDrive 계정 동기화</h3>
+  <p class="hint">같은 주소의 웹앱을 PC·안드로이드에서 열고 같은 Microsoft 개인 계정으로 로그인하면 거래를 병합합니다. 로컬 저장은 계정 연결 전에도 작동해요.</p>
+  <div class="field"><label>Microsoft 앱 등록 Client ID (암호가 아님)</label>
+   <input id="odClientId" placeholder="00000000-0000-0000-0000-000000000000" spellcheck="false" autocapitalize="off"></div>
+  <div class="btnrow" style="margin-top:12px"><button class="btn sm" onclick="oaSaveClientId()">ID 저장</button>
+   <button class="btn sm primary" onclick="oaLogin()">Microsoft 계정 로그인</button>
+   <button class="btn sm soft" onclick="oaSync(true)">↻ 지금 동기화</button>
+   <button class="btn sm" onclick="oaLogout()">로그아웃</button></div>
+  <p class="hint" style="margin-top:10px">앱 등록의 SPA Redirect URI에 아래 주소를 <b>정확히</b> 추가해야 로그인할 수 있어요.</p>
+  <div class="codeaddress" id="odRedirect" style="word-break:break-all;padding:8px;border:1px solid var(--stroke);border-radius:8px;font-size:12px">주소 표시 중</div>
+  <div class="hint" id="odSecure" style="margin-top:8px"></div>
+  <div class="hint" id="odStatus" role="status" style="margin-top:7px">OneDrive 미연결</div>
+  <div class="hint" id="odSyncLast"></div>
+  <p class="warning" style="margin-top:10px">최초 연결 전에 JSON 백업을 받아 두세요. 동기화 중 충돌이나 과잉매도 내역이 감지되면 자동 저장을 중단하고 원본을 보존합니다. 로그인 토큰은 브라우저 세션에만 저장됩니다.</p>
+ </div><div class="card"><h3 style="margin:0 0 8px">💾 자동 저장</h3><p class="hint">매수·매도 등록, 현재가 입력 시 이 브라우저의 로컬 저장소에 즉시 저장해. OneDrive를 연결하면 거래 데이터가 동기화돼. 앱 데이터 삭제 또는 파일 위치 변경·브라우저 정책에 따라 사라질 수 있으므로 별도 백업이 필수야.</p><div id="storageStatus" class="toggle" style="display:inline-block;margin-bottom:12px">확인 중</div><div class="btnrow"><button class="btn primary stretch" onclick="exportData()">⬇ JSON 백업</button><label class="btn stretch" style="text-align:center">⬆ JSON 복원<input id="importJson" class="hide" type="file" accept=".json,application/json" onchange="importData(event)"></label></div><p class="hint">PC 버전의 거래 내역을 가져오려면 ZIP 안의 <b>PC_DB_내보내기.py</b>로 JSON을 생성한 후 이곳에서 복원해.</p></div><div class="card"><h3 style="margin:0 0 8px">프로그램 정보</h3><div class="smallrow"><span>버전</span><b>웹앱(PWA) · OneDrive v4.1</b></div><div class="smallrow"><span>거래 데이터</span><b id="rowCount">0건</b></div><div class="smallrow"><span>시세</span><b>수동 현재가</b></div><div class="smallrow"><span>PC 자동 동기화</span><b>OneDrive 연결 후 PC·모바일 웹앱 간 동기화</b></div><div class="smallrow"><span>APK 설치파일</span><b>APK 아님 · HTTPS에서 홈 화면 설치 지원</b></div><button class="btn sm" onclick="loadDemo()">🧪 데모 데이터 넣기</button><button class="btn sm danger" onclick="resetAll()">🗑 기록 전체 초기화</button></div><div class="note">뉴스 자동 확인은 파일을 열었을 때 하루 한 번 시도하고, 직접 업데이트 버튼으로 다시 조회할 수 있어. 프로그램을 닫아 둔 동안에는 자동 실행되지 않아.</div></div></section>
+</main><footer>개인용 평가손익 참고 도구 · 증권사 잔고·세금 계산과 다를 수 있음</footer></div>
+<nav class="bottom" aria-label="주 메뉴"><div class="bottom-inner"><button class="nav active" data-tab="home" onclick="switchTab('home')"><span class="symbol">▤</span>포트폴리오</button><button class="nav" data-tab="buy" onclick="switchTab('buy')"><span class="symbol">＋</span>매수등록</button><button class="nav" data-tab="prices" onclick="switchTab('prices')"><span class="symbol">₩</span>현재가</button><button class="nav" data-tab="news" onclick="switchTab('news')"><span class="symbol">▣</span>뉴스</button><button class="nav" data-tab="settings" onclick="switchTab('settings')"><span class="symbol">⚙</span>설정</button></div></nav>
+<dialog id="detailDialog"><div class="dlg-head"><div id="detailTitle" style="font-weight:800;font-size:17px">종목 상세</div><button class="btn sm" onclick="closeDialog('detailDialog')">닫기 ✕</button></div><div id="detailBody" class="dlg-content"></div></dialog>
+<dialog id="sellDialog"><div class="dlg-head"><div style="font-weight:800">선택 매수차수 매도</div><button class="btn sm" onclick="closeDialog('sellDialog')">닫기 ✕</button></div><div class="dlg-content"><div id="sellContext" class="hint" style="margin-bottom:10px"></div><form id="sellForm" class="form"><div class="field"><label>매도 날짜</label><input id="sellDate" type="date" required></div><div class="split"><div class="field"><label>매도 수량</label><input id="sellQty" type="number" min="0.000001" step="any" required inputmode="decimal"></div><div class="field"><label>주당 매도가</label><input id="sellPrice" type="number" min="0.000001" step="any" required inputmode="decimal"></div></div><div class="split"><div class="field"><label>매도 수수료</label><input id="sellFee" type="number" min="0" step="any" value="0" required></div><div class="field" id="sellFxWrap"><label>매도 당시 환율 (원/USD)</label><input id="sellFx" type="number" min="0.000001" step="any" placeholder="실제 적용 환율"></div></div><button class="btn primary block" type="submit">매도 거래 기록</button></form></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* Stock Monitor v4: 거래 병합과 환차손익 검증용 공통 로직
+   OneDrive에 여러 기기의 자료가 올라갈 때 거래를 ID별로 합칩니다.
+   매수/매도 수정 대신 취소(tombstone)를 보존해 지워진 거래가 되살아나는 문제를 막습니다. */
+(function(root){
+  'use strict';
+  const copy = v => JSON.parse(JSON.stringify(v));
+  const finite = v => typeof v === 'number' && Number.isFinite(v);
+  const positive = v => finite(v) && v > 0;
+  function normalize(input, deviceId, fromImport=false){
+    if(!input || typeof input!=='object') throw Error('JSON 거래 데이터가 아닙니다.');
+    const out=copy(input);
+    out.buys=Array.isArray(out.buys)?out.buys:[];
+    out.sells=Array.isArray(out.sells)?out.sells:[];
+    out.deletedBuyIds=Array.isArray(out.deletedBuyIds)?out.deletedBuyIds:[];
+    out.deletedSellIds=Array.isArray(out.deletedSellIds)?out.deletedSellIds:[];
+    out.prices=out.prices && typeof out.prices==='object'?out.prices:{};
+    // 과거 숫자 ID를 전역 고유 식별자로 변환합니다. PC에서 내보낸 거래는 고정 접두사 pc: 를 사용합니다.
+    const isPC=/stock monitor desktop/i.test(String(out.source||''));
+    const prefix=isPC?'pc:':`legacy:${deviceId||'unknown'}:`;
+    const txId=v=>typeof v==='number'||/^\d+$/.test(String(v))?prefix+String(v):String(v);
+    out.buys=out.buys.map(b=>({...b,id:txId(b.id)}));
+    out.sells=out.sells.map(s=>({...s,id:txId(s.id),buy_id:txId(s.buy_id)}));
+    out.deletedBuyIds=out.deletedBuyIds.map(txId);
+    out.deletedSellIds=out.deletedSellIds.map(txId);
+    out.version=4;
+    return out;
+  }
+  function payload(raw){
+    return {version:4,format:'StockMonitor.OneDrive.v4',buys:copy(raw.buys||[]),sells:copy(raw.sells||[]),
+      deletedBuyIds:[...new Set(raw.deletedBuyIds||[])],deletedSellIds:[...new Set(raw.deletedSellIds||[])],
+      prices:copy(raw.prices||{}),currentFx:raw.currentFx??null,fxUpdatedAt:raw.fxUpdatedAt||''};
+  }
+  function canonical(o){const x={...o};delete x._syncOrigin;return JSON.stringify(Object.keys(x).sort().map(k=>[k,x[k]]));}
+  function union(local, remote, opts={}){
+    const all=[...remote,local].filter(Boolean).map(payload);
+    const buys=new Map(),sells=new Map(),deletedBuyIds=new Set(),deletedSellIds=new Set();
+    let prices={},currentFx=null,fxUpdatedAt='';
+    for(const s of all){
+      for(const id of s.deletedBuyIds)deletedBuyIds.add(String(id));
+      for(const id of s.deletedSellIds)deletedSellIds.add(String(id));
+      for(const [key,map] of [['buys',buys],['sells',sells]]){
+        for(const t of s[key]){
+          const id=String(t.id),v=copy({...t,id});if(key==='sells')v.buy_id=String(v.buy_id);
+          if(map.has(id)&&canonical(map.get(id))!==canonical(v)) throw Error(`동일 ID의 거래 내용이 서로 다릅니다 (${id}). 자동 덮어쓰기 중단. JSON 백업 후 검토하세요.`);
+          map.set(id,v);
+        }
+      }
+      for(const [sym,q] of Object.entries(s.prices||{})){
+        if(!q||!positive(Number(q.price)))continue;
+        const prev=prices[sym];
+        if(!prev||String(q.updatedAt||'')>=String(prev.updatedAt||''))prices[sym]=copy(q);
+      }
+      if(positive(Number(s.currentFx))&&String(s.fxUpdatedAt||'')>=fxUpdatedAt){currentFx=Number(s.currentFx);fxUpdatedAt=s.fxUpdatedAt||'';}
+    }
+    for(const id of deletedSellIds)sells.delete(id);
+    for(const id of deletedBuyIds)buys.delete(id);
+    const out={version:4,format:'StockMonitor.OneDrive.v4',buys:[...buys.values()],sells:[...sells.values()],
+       deletedBuyIds:[...deletedBuyIds],deletedSellIds:[...deletedSellIds],prices,currentFx,fxUpdatedAt};
+    validate(out);
+    return out;
+  }
+  function validate(obj){
+    if(!obj||!Array.isArray(obj.buys)||!Array.isArray(obj.sells)||obj.buys.length>10000||obj.sells.length>40000)throw Error('거래 파일의 형식 또는 크기가 잘못됐습니다.');
+    const ids=new Set();const map=new Map();
+    for(const b of obj.buys){
+      if(!b||!b.id||!['US','KOSPI','KOSDAQ'].includes(b.market)||!positive(Number(b.quantity))||!positive(Number(b.unit_price))||!(Number(b.fee)>=0)||!Number.isFinite(Number(b.fee))||!String(b.ticker||'').match(/^([A-Z0-9.\-^=]{1,20}|\d{6}\.(KS|KQ))$/)||ids.has(String(b.id)))throw Error('매수 거래 데이터가 잘못됐습니다.');
+      if(b.market!=='US'&&!Number.isInteger(Number(b.quantity)))throw Error('한국 주식은 정수 주식 수량만 허용합니다.');
+      if(b.buy_fx!==null&&b.buy_fx!==undefined&&b.buy_fx!==''&&!positive(Number(b.buy_fx)))throw Error('매수 환율이 잘못됐습니다.');
+      ids.add(String(b.id));map.set(String(b.id),Number(b.quantity));
+    }
+    const sellIds=new Set();
+    for(const s of obj.sells){
+      if(!s||typeof s!=='object')throw Error('매도 거래 데이터가 잘못됐습니다.');
+      const id=String(s.id), buyId=String(s.buy_id);
+      if(!s||!s.id||sellIds.has(id)||!map.has(buyId)||!positive(Number(s.quantity))||!positive(Number(s.unit_price))||!(Number(s.fee)>=0)||!Number.isFinite(Number(s.fee)))throw Error('매도 거래 데이터가 잘못됐습니다.');
+      if(s.sell_fx!==null&&s.sell_fx!==undefined&&s.sell_fx!==''&&!positive(Number(s.sell_fx)))throw Error('매도 환율이 잘못됐습니다.');
+      sellIds.add(id);map.set(buyId,map.get(buyId)-Number(s.quantity));
+    }
+    if([...map.values()].some(q=>q< -1e-7))throw Error('동기화된 거래 중 잔여 주식보다 많이 매도한 내역이 있습니다. 자동 병합 중단.');
+    return true;
+  }
+  // 시세와 환율에 주가 효과/환율 효과를 섞지 않고 분해합니다 (수수료는 USD 기준 원가에 반영).
+  function fxBreakdown({quantity,buyPrice,buyFee=0,buyFx,currentPrice,currentFx}){
+    const basisUsd=quantity*buyPrice+buyFee, valueUsd=quantity*currentPrice;
+    const stockEffect=(valueUsd-basisUsd)*buyFx;
+    const fxEffect=valueUsd*(currentFx-buyFx);
+    const total=valueUsd*currentFx-basisUsd*buyFx;
+    return {basisKrw:basisUsd*buyFx,stockEffect,fxEffect,total,rate:total/(basisUsd*buyFx)*100};
+  }
+  const api={normalize,payload,union,validate,fxBreakdown};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  root.StockCore=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script>
+'use strict';
+const KEY='stock-monitor-mobile-v1'; // 구버전 브라우저 기록을 그대로 읽습니다
+const CATALOG=[['로켓랩','Rocket Lab','RKLB','US'],['애플','Apple','AAPL','US'],['테슬라','Tesla','TSLA','US'],['엔비디아','NVIDIA','NVDA','US'],['마이크로소프트','Microsoft','MSFT','US'],['구글','Alphabet','GOOGL','US'],['아마존','Amazon','AMZN','US'],['메타','Meta','META','US'],['AMD','AMD','AMD','US'],['루나이노베이션','Intuitive Machines','LUNR','US'],['ASTS','AST SpaceMobile','ASTS','US'],['삼성전자','Samsung Electronics','005930.KS','KOSPI'],['SK하이닉스','SK Hynix','000660.KS','KOSPI'],['네이버','NAVER','035420.KS','KOSPI'],['카카오','Kakao','035720.KS','KOSPI'],['현대차','Hyundai Motor','005380.KS','KOSPI'],['LG에너지솔루션','LG Energy Solution','373220.KS','KOSPI']];
+const INDUSTRY={'RKLB':'space launch satellite NASA','LUNR':'lunar lander NASA Artemis','ASTS':'satellite telecom','NVDA':'AI chip semiconductors','TSLA':'electric vehicle battery tariffs','005930.KS':'삼성전자 반도체 HBM','000660.KS':'SK하이닉스 HBM 반도체','AAPL':'smartphone China tariffs','MSFT':'AI cloud spending','GOOGL':'AI advertising regulation'};
+const init=()=>({version:1,buys:[],sells:[],prices:{},currentFx:null,news:[],newsAt:'',seq:1,deletedBuyIds:[],deletedSellIds:[],fxUpdatedAt:''});
+let state=init(),activeTab='home',activeTicker='',activeLot=null,newsCat='전체',toastTimer=null,newsInProgress=false,storageOk=true;
+const byId=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const num=v=>v===null||v===''||v===undefined?null:Number(v);
+const nvalid=v=>typeof v==='number'&&Number.isFinite(v);
+const good=v=>nvalid(v)&&v>0;
+const fmt=(v,d=2)=>nvalid(v)?v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const won=v=>nvalid(v)?`${v<0?'-':''}₩${fmt(Math.abs(v),0)}`:'—';
+const usd=v=>nvalid(v)?`${v<0?'-':''}$${fmt(Math.abs(v),2)}`:'—';
+const pct=v=>nvalid(v)?`${v>0?'+':''}${fmt(v,2)}%`:'—';
+const signedWon=v=>nvalid(v)?`${v>0?'+':''}${won(v)}`:'—';
+const cls=v=>nvalid(v)?v>1e-6?'gain':v< -1e-6?'loss':'':'';
+const nowDate=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+function toast(s){let e=byId('toast');e.textContent=s;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',3100)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOk=true}catch(e){storageOk=false;toast('브라우저 저장 실패! JSON 백업을 이용해 주세요.')}renderStorage();if(typeof scheduleOneDriveSync==='function')scheduleOneDriveSync()}
+function load(){try{let s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.buys)&&Array.isArray(s.sells)){state={...init(),...s};state.seq=Number(state.seq)||1;state.prices=state.prices||{};state.news=state.news||[]}}catch(e){toast('기존 저장 내역을 읽지 못했습니다.')}}
+function renderStorage(){let e=byId('storageStatus');if(e)e.textContent=storageOk?'● 브라우저 자동저장 활성':'● 저장 기능 제한 — JSON 백업 권장';byId('rowCount').textContent=`매수 ${state.buys.length}건 / 매도 ${state.sells.length}건`}
+function normTicker(input,market){let t=input.trim().toUpperCase();if(market==='US'){if(!/^[A-Z0-9.\-^=]{1,20}$/.test(t))throw Error('미국 종목코드를 확인하세요.');return t;}t=t.replace(/\.(KS|KQ)$/,'');if(!/^\d{6}$/.test(t))throw Error('한국 종목코드는 6자리 숫자여야 합니다.');return t+(market==='KOSPI'?'.KS':'.KQ')}
+function numberInput(id,what,zero=false,optional=false){let raw=byId(id).value.trim();if(raw===''&&optional)return null;let x=Number(raw);if(!Number.isFinite(x)||(zero?x<0:x<=0))throw Error(`${what}: ${zero?'0 이상':'0 초과'}의 숫자를 입력하세요.`);return x}
+function sumNullable(arr){return arr.some(v=>!nvalid(v))?null:arr.reduce((a,b)=>a+b,0)}
+function validateData(o){return StockCore.validate(o)}
+function calcLot(b,sales,current=null,curFx=null){const qty=Number(b.quantity),price=Number(b.unit_price),fee=Number(b.fee)||0,market=b.market,base=qty*price+fee;
+ const buyFx=good(Number(b.buy_fx))?Number(b.buy_fx):null;
+ const sold=sales.reduce((a,s)=>a+Number(s.quantity),0),left=Math.max(0,qty-sold);
+ if(sold>qty+1e-6)throw Error('매수 수량보다 많이 매도할 수 없습니다.');
+ const remCost=base*left/qty;
+ const currentOk=good(current);const fxOk=good(curFx);
+ let realNat=0,realWonParts=[],realFxParts=[],saleDetails=[];
+ for(let s of sales){let sq=Number(s.quantity),sf=Number(s.fee)||0,sfX=good(Number(s.sell_fx))?Number(s.sell_fx):null,allocated=base*sq/qty,net=sq*Number(s.unit_price)-sf,native=net-allocated;
+ let krw=market==='US'?(buyFx&&sfX?net*sfX-allocated*buyFx:null):native;
+ let fxEffect=market==='US'?(buyFx&&sfX?net*(sfX-buyFx):null):0;
+ let basisKRW=market==='US'?(buyFx?allocated*buyFx:null):allocated;
+ saleDetails.push({...s,pnlNative:native,pnlKRW:krw,pnlPct:nvalid(krw)&&good(basisKRW)?krw/basisKRW*100:null,fxEffect});realNat+=native;realWonParts.push(krw);realFxParts.push(fxEffect);
+ }
+ const valueNative=left<1e-8?0:currentOk?left*current:null;
+ const unrlNative=nvalid(valueNative)?valueNative-remCost:null;
+ const basisKRW=market==='US'?(buyFx?base*buyFx:null):base;
+ const remCostKRW=left<1e-8?0:market==='US'?(buyFx?remCost*buyFx:null):remCost;
+ const valueKRW=left<1e-8?0:market==='US'?(nvalid(valueNative)&&fxOk?valueNative*curFx:null):valueNative;
+ const unrlKRW=nvalid(valueKRW)&&nvalid(remCostKRW)?valueKRW-remCostKRW:null;
+ const unrlFx=left<1e-8?0:market==='US'?(nvalid(valueNative)&&fxOk&&buyFx?valueNative*(curFx-buyFx):null):0;
+ const realKRW=sumNullable(realWonParts),realFx=sumNullable(realFxParts),total=nvalid(realKRW)&&nvalid(unrlKRW)?realKRW+unrlKRW:null;
+ return {buy:b,sales:saleDetails,remain:left,sold,base,remCost,remCostKRW,originalCostKRW:basisKRW,avg:base/qty,realNat,realKRW,realFx,unrlNative,unrlKRW,unrlFx,valueKRW,valueNative,pnl:total,cumPct:nvalid(total)&&good(basisKRW)?total/basisKRW*100:null,unrlPct:nvalid(unrlKRW)&&good(remCostKRW)?unrlKRW/remCostKRW*100:null};}
+function calcStocks(){let map={};for(let b of state.buys){let market=b.market,t=b.ticker,s=state.sells.filter(s=>String(s.buy_id)===String(b.id));let q=state.prices[t];let current=q&&good(Number(q.price))?Number(q.price):null;let l=calcLot(b,s,current,num(state.currentFx));if(!map[t])map[t]={market,ticker:t,name:b.company_name||t,lots:[]};map[t].lots.push(l)}return Object.values(map).map(x=>{const a=x.lots,rem=a.reduce((s,l)=>s+l.remain,0),remCost=a.reduce((s,l)=>s+l.remCost,0);let real=sumNullable(a.map(l=>l.realKRW)),unrl=sumNullable(a.map(l=>l.unrlKRW)),original=sumNullable(a.map(l=>l.originalCostKRW));let combined=nvalid(real)&&nvalid(unrl)?real+unrl:null;let remKRW=sumNullable(a.map(l=>l.remCostKRW));return {...x,qty:rem,avg:rem>1e-8?remCost/rem:null,real,unrl,combined,original,remCostKRW:remKRW,cumPct:nvalid(combined)&&good(original)?combined/original*100:null,unrlPct:nvalid(unrl)&&good(remKRW)?unrl/remKRW*100:null,fxReal:sumNullable(a.map(l=>l.realFx)),fxUnrl:sumNullable(a.map(l=>l.unrlFx))}}).sort((a,b)=>a.market.localeCompare(b.market)||a.ticker.localeCompare(b.ticker))}
+function marketName(m){return m==='US'?'미국':m==='KOSPI'?'코스피':'코스닥'}
+function renderHome(){let stocks=calcStocks();const real=sumNullable(stocks.map(s=>s.real)),unrl=sumNullable(stocks.map(s=>s.unrl)),tot=nvalid(real)&&nvalid(unrl)?real+unrl:null,den=sumNullable(stocks.map(s=>s.original)),rate=nvalid(tot)&&good(den)?tot/den*100:null;
+ byId('summary').innerHTML=`<div class="card hero"><div class="label">전체 누적 통합손익 · 원화 환산</div><div class="big ${cls(tot)}">${signedWon(tot)}</div><div class="summaryline"><span class="hint">총매수원가 대비 누적 수익률</span><strong class="${cls(rate)}">${pct(rate)}</strong></div></div><div class="grid2"><div class="card mini"><div class="label">미실현손익</div><div class="value ${cls(unrl)}">${signedWon(unrl)}</div></div><div class="card mini"><div class="label">실현손익</div><div class="value ${cls(real)}">${signedWon(real)}</div></div></div><p class="hint">${stocks.length}종목 · 미국·한국 합산은 원화 기준 · 매수 당시 환율/현재가가 없으면 '—' 표시</p>`;
+ let stockHtml=stocks.map(x=>`<button class="card stock" onclick="openDetail('${esc(x.ticker)}')"><div class="stock-top"><div><span class="ticker">${esc(x.name)}</span><span class="tag" style="margin-left:6px">${marketName(x.market)}</span><div class="name">${esc(x.ticker)} · 잔여 ${fmt(x.qty,x.market==='US'?4:0)}주</div></div><span style="font-size:20px;color:var(--accent)">›</span></div><div class="stockstats"><div><div class="label">평균 취득가</div><div class="value">${x.market==='US'?usd(x.avg):won(x.avg)}</div></div><div><div class="label">통합 손익</div><div class="value ${cls(x.combined)}">${signedWon(x.combined)}</div></div><div><div class="label">누적 수익률</div><div class="value ${cls(x.cumPct)}">${pct(x.cumPct)}</div></div></div><div class="mutedline"><span class="tiny muted">실현 ${signedWon(x.real)} · 미실현 ${signedWon(x.unrl)}${x.market==='US'?` · 환율효과 ${signedWon(nvalid(x.fxReal)&&nvalid(x.fxUnrl)?x.fxReal+x.fxUnrl:null)}`:''}</span><span class="tiny accent">상세 보기</span></div></button>`).join('');
+ byId('stocks').innerHTML=stockHtml||`<div class="empty"><div class="sym">📈</div><b>등록된 종목이 없어</b><p>먼저 매수 기록을 추가하거나 설정에서 데모 데이터를 불러와 봐.</p><button class="btn primary" onclick="switchTab('buy')">첫 매수 등록</button></div>`}
+function renderPrices(){const stocks=calcStocks();byId('currentFx').value=state.currentFx??'';byId('priceList').innerHTML=stocks.map(x=>`<div class="card"><div class="stock-top"><div><b>${esc(x.name)}</b><div class="hint">${esc(x.ticker)}</div></div><span class="tag">${x.market==='US'?'USD':'KRW'}</span></div><div class="field" style="margin-top:10px"><label>현재 주당 가격</label><input id="q_${encodeURIComponent(x.ticker).replace(/%/g,'_')}" type="number" step="any" min="0" inputmode="decimal" value="${state.prices[x.ticker]&&good(Number(state.prices[x.ticker].price))?state.prices[x.ticker].price:''}" placeholder="증권사 시세 입력"></div><button class="btn soft sm block" style="margin-top:10px" data-symbol="${esc(x.ticker)}" onclick="saveQuote(this.dataset.symbol)">현재가 저장</button><div class="hint" style="margin-top:6px">${state.prices[x.ticker]?.time?'마지막 입력: '+esc(state.prices[x.ticker].time):'아직 입력한 시세 없음'}</div></div>`).join('')||`<div class="empty">보유 종목을 추가하면 여기에서 현재가를 입력할 수 있어.</div>`}
+function renderSettings(){renderStorage()}
+function switchTab(id){activeTab=id;document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.id==='tab-'+id));document.querySelectorAll('.nav').forEach(e=>e.classList.toggle('active',e.dataset.tab===id));if(id==='home')renderHome();if(id==='prices')renderPrices();if(id==='news'){renderNews();if(state.buys.length&&state.newsAt!==nowDate())updateNews(false)}if(id==='settings')renderSettings();window.scrollTo({top:0,behavior:'instant'})}
+function updateBuyFxVisibility(){byId('buyFxWrap').classList.toggle('hide',byId('buyMarket').value!=='US')}
+function setupCatalog(){byId('tickerOptions').innerHTML=CATALOG.map(x=>`<option value="${esc(x[0])}">${esc(x[1])} (${esc(x[2])})</option>`).join('');byId('buySearch').addEventListener('change',()=>{let v=byId('buySearch').value.trim().toLowerCase();let found=CATALOG.find(x=>x.slice(0,3).some(z=>z.toLowerCase()===v));if(found){byId('buyMarket').value=found[3];byId('buyTicker').value=found[2];byId('buyName').value=found[1];updateBuyFxVisibility()}});byId('buyMarket').addEventListener('change',updateBuyFxVisibility);updateBuyFxVisibility()}
+byId('buyForm').addEventListener('submit',e=>{e.preventDefault();try{const market=byId('buyMarket').value,ticker=normTicker(byId('buyTicker').value,market),qty=numberInput('buyQty','매수 수량'),price=numberInput('buyPrice','매수 가격'),fee=numberInput('buyFee','수수료',true),fx=market==='US'?numberInput('buyFx','매수 환율',false,true):null,date=byId('buyDate').value;if(!date||date>nowDate())throw Error('올바른 매수일을 입력하세요.');if(market!=='US'&&!Number.isInteger(qty))throw Error('한국 주식 수량은 정수로 입력하세요.');const id=newTradeId();state.buys.push({id,market,ticker,buy_date:date,quantity:qty,unit_price:price,fee,buy_fx:fx,company_name:byId('buyName').value.trim()||ticker});persist();e.target.reset();byId('buyDate').value=nowDate();byId('buyFee').value='0';updateBuyFxVisibility();renderHome();toast('매수 기록 자동 저장 완료');switchTab('home')}catch(ex){alert(ex.message)}});
+function priceId(t){return 'q_'+encodeURIComponent(t).replace(/%/g,'_')}
+function saveCurrentFx(){try{const fx=numberInput('currentFx','현재 환율');state.currentFx=fx;state.fxUpdatedAt=new Date().toISOString();persist();renderHome();toast('환율 저장 완료')}catch(e){alert(e.message)}}
+function saveQuote(ticker){let el=byId(priceId(ticker));let x=Number(el.value);if(!good(x)){alert('현재가를 0보다 큰 숫자로 입력하세요.');return}state.prices[ticker]={price:x,time:new Date().toLocaleString('ko-KR'),updatedAt:new Date().toISOString()};persist();renderHome();renderPrices();toast(`${ticker} 현재가 저장 완료`)}
+function showDialog(id){let d=byId(id);if(d.open)return;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')}
+function closeDialog(id){let d=byId(id);if(typeof d.close==='function')d.close();else d.removeAttribute('open')}
+function openDetail(ticker){let x=calcStocks().find(x=>x.ticker===ticker);if(!x)return;activeTicker=ticker;byId('detailTitle').textContent=`${x.name} · 상세`;
+ let lotHtml=x.lots.map((l,i)=>`<div class="lot"><div class="lot-head"><div><span class="lot-name">${i+1}차 매수 · ${esc(l.buy.buy_date)}</span><div class="hint">매수가 ${x.market==='US'?usd(l.buy.unit_price):won(l.buy.unit_price)} · 최초 ${fmt(Number(l.buy.quantity),4)}주</div></div><span class="tag">잔여 ${fmt(l.remain,4)}주</span></div><div class="smallrow"><span>미실현손익 / 수익률</span><b class="${cls(l.unrlKRW)}">${signedWon(l.unrlKRW)} / ${pct(l.unrlPct)}</b></div><div class="smallrow"><span>실현손익</span><b class="${cls(l.realKRW)}">${signedWon(l.realKRW)}</b></div><div class="smallrow"><span>통합 수익률</span><b class="${cls(l.cumPct)}">${pct(l.cumPct)}</b></div>${x.market==='US'?`<div class="smallrow"><span>환율 효과 (평가 / 실현)</span><b>${signedWon(l.unrlFx)} / ${signedWon(l.realFx)}</b></div><div class="smallrow"><span>매수 당시 환율</span><b>${good(Number(l.buy.buy_fx))?fmt(Number(l.buy.buy_fx),2)+'원':'미입력'}</b></div>`:''}
+ <div class="btnrow"><button class="btn sm soft" onclick="openSell(${JSON.stringify(l.buy.id).replaceAll('"','&quot;')})" ${l.remain<1e-8?'disabled':''}>매도 기록 +</button>${l.sales.length?'':`<button class="btn sm danger" onclick="deleteBuy(${JSON.stringify(l.buy.id).replaceAll('"','&quot;')})">매수 기록 삭제</button>`}</div>${l.sales.length?`<div class="history"><div class="label">매도 내역 ${l.sales.length}건</div>${l.sales.map(s=>`<div class="item">${esc(s.sale_date)} · ${fmt(Number(s.quantity),4)}주 × ${x.market==='US'?usd(Number(s.unit_price)):won(Number(s.unit_price))}<br>실현 <span class="${cls(s.pnlKRW)}">${signedWon(s.pnlKRW)}</span> (${pct(s.pnlPct)}) <button class="btn sm danger" style="min-height:27px;padding:3px 7px" onclick="deleteSell(${JSON.stringify(s.id).replaceAll('"','&quot;')})">삭제</button></div>`).join('')}</div>`:''}</div>`).join('');
+ byId('detailBody').innerHTML=`<div class="grid2"><div class="card mini"><div class="label">종목 통합손익</div><div class="value ${cls(x.combined)}">${signedWon(x.combined)}</div></div><div class="card mini"><div class="label">종목 누적 수익률</div><div class="value ${cls(x.cumPct)}">${pct(x.cumPct)}</div></div></div><div class="smallrow"><span>잔여 주식</span><b>${fmt(x.qty,4)}주</b></div><div class="smallrow"><span>가중평균 매수가</span><b>${x.market==='US'?usd(x.avg):won(x.avg)}</b></div><div class="smallrow"><span>실현 / 미실현 손익</span><b>${signedWon(x.real)} / ${signedWon(x.unrl)}</b></div><hr class="divide"><h3 style="margin:0 0 8px">매수 차수별 내역</h3>${lotHtml}`;showDialog('detailDialog')}
+function openSell(id){let b=state.buys.find(x=>String(x.id)===String(id));if(!b)return;activeLot=id;let remain=calcLot(b,state.sells.filter(x=>String(x.buy_id)===String(id))).remain;byId('sellContext').textContent=`${b.company_name||b.ticker} · 매수 ${b.buy_date} · 매도 가능 ${fmt(remain,4)}주`;byId('sellDate').value=nowDate();byId('sellQty').value='';byId('sellQty').max=remain;byId('sellPrice').value='';byId('sellFee').value='0';byId('sellFx').value='';byId('sellFxWrap').classList.toggle('hide',b.market!=='US');closeDialog('detailDialog');showDialog('sellDialog')}
+byId('sellForm').addEventListener('submit',e=>{e.preventDefault();try{let b=state.buys.find(x=>String(x.id)===String(activeLot));if(!b)throw Error('매수 회차가 없습니다.');let date=byId('sellDate').value;if(date<b.buy_date||date>nowDate())throw Error('매도일은 매수일 이후이며 미래 날짜가 아니어야 합니다.');let q=numberInput('sellQty','매도 수량'),price=numberInput('sellPrice','매도 가격'),fee=numberInput('sellFee','매도 수수료',true),fx=b.market==='US'?numberInput('sellFx','매도 환율',false,true):null;let rem=calcLot(b,state.sells.filter(x=>String(x.buy_id)===String(b.id))).remain;if(q>rem+1e-7)throw Error(`잔여 ${fmt(rem,4)}주보다 많이 매도할 수 없습니다.`);if(b.market!=='US'&&!Number.isInteger(q))throw Error('한국 주식 매도 수량은 정수여야 합니다.');state.sells.push({id:newTradeId(),buy_id:b.id,sale_date:date,quantity:q,unit_price:price,fee,sell_fx:fx});persist();closeDialog('sellDialog');renderHome();openDetail(b.ticker);toast('매도 기록 자동 저장 완료')}catch(ex){alert(ex.message)}});
+function deleteBuy(id){let b=state.buys.find(x=>String(x.id)===String(id));if(!b||state.sells.some(s=>String(s.buy_id)===String(id))){alert('이미 매도가 있는 차수는 매수 내역을 삭제할 수 없습니다.');return}if(!confirm('이 매수 기록을 삭제할까요?'))return;state.deletedBuyIds=[...new Set([...(state.deletedBuyIds||[]),String(id)])];state.buys=state.buys.filter(x=>String(x.id)!==String(id));persist();closeDialog('detailDialog');renderHome();toast('매수 기록 삭제됨')}
+function deleteSell(id){if(!confirm('이 매도 기록을 삭제할까요?'))return;state.deletedSellIds=[...new Set([...(state.deletedSellIds||[]),String(id)])];state.sells=state.sells.filter(x=>String(x.id)!==String(id));persist();renderHome();openDetail(activeTicker);toast('매도 기록 삭제됨')}
+function cleanDescription(s){let p=new DOMParser().parseFromString(String(s||''),'text/html');return (p.body.textContent||'').replace(/\s+/g,' ').trim().slice(0,320)}
+function impactFrom(text,cat){let s=String(text).toLowerCase();if(/earnings|실적|매출|revenue|guidance|forecast/.test(s))return '실적·가이던스 변화 여부를 확인';if(/rocket|launch|발사|satellite|위성/.test(s))return '발사·개발 일정, 실제 계약 규모를 확인';if(/금리|interest rate|federal reserve|fed/.test(s))return '금리 변화가 자금조달·기업가치에 미칠 영향을 확인';if(/환율|usd|currency|달러/.test(s))return '원·달러 환율과 원화 환산 손익 변화를 확인';if(/tariff|관세|규제|regulation/.test(s))return '규제·관세가 매출과 비용에 미칠 경로를 확인';return cat==='기업 직접'?'기업 실적·수주·현금흐름과의 연결을 원문에서 확인':cat==='산업·경쟁'?'업종 수요와 경쟁사에 미칠 영향을 확인':'시장 금리·환율 변화의 영향을 확인'}
+function googleNewsUrl(q,us){return 'https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:7d')+'&'+(us?'hl=en-US&gl=US&ceid=US:en':'hl=ko&gl=KR&ceid=KR:ko')}
+function newsWebUrl(q,us){return 'https://news.google.com/search?q='+encodeURIComponent(q)+'&'+(us?'hl=en-US&gl=US':'hl=ko&gl=KR')}
+function newsQueries(stocks){let queries=[];for(let s of stocks.filter(s=>s.qty>1e-8).slice(0,6)){let us=s.market==='US',name=s.name===s.ticker?s.ticker:s.name;queries.push({ticker:s.ticker,name:s.name,cat:'기업 직접',q:us?`"${name}" stock`:`"${name}" 주식`,us});if(INDUSTRY[s.ticker])queries.push({ticker:s.ticker,name:s.name,cat:'산업·경쟁',q:INDUSTRY[s.ticker],us})}if(stocks.some(s=>s.qty>1e-8))queries.push({ticker:'시장 전체',name:'거시경제',cat:'거시경제',q:'연준 금리 원달러 환율 증시',us:false});return queries}
+async function fetchFeed(q){let url=googleNewsUrl(q.q,q.us),api='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url);let controller=new AbortController(),tid=setTimeout(()=>controller.abort(),8500);try{let res=await fetch(api,{signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);let data=await res.json();if(data.status!=='ok'||!Array.isArray(data.items))throw Error(data.message||'RSS 변환 실패');return data.items.slice(0,q.cat==='거시경제'?3:5).filter(x=>/^https?:\/\//.test(x.link||'')).map(x=>({ticker:q.ticker,market:q.us?'US':'KR',category:q.cat,title:String(x.title||'').slice(0,250),summary:cleanDescription(x.description)||'RSS 발췌 없음 · 제목 및 원문 확인',url:x.link,published:x.pubDate||'',impact:impactFrom((x.title||'')+' '+cleanDescription(x.description),q.cat)}))}finally{clearTimeout(tid)}}
+async function updateNews(manual){if(newsInProgress)return;const qs=newsQueries(calcStocks());if(!qs.length){renderNews();if(manual)toast('보유 종목을 먼저 등록해 줘.');return}newsInProgress=true;let btn=byId('refreshNewsBtn');btn.disabled=true;byId('newsStatus').textContent='뉴스 RSS 조회 중… (외부 서비스 상태에 따라 실패할 수 있어)';let results=[],errs=0;
+ let next=0;const workers=Array.from({length:Math.min(4,qs.length)},async()=>{while(next<qs.length){let q=qs[next++];try{results.push(...await fetchFeed(q))}catch(e){errs++}}});await Promise.all(workers);
+ if(results.length){let mp=new Map();for(let x of [...results,...state.news]){let key=x.ticker+'|'+x.title.toLowerCase().replace(/\W+/g,'').slice(0,100);if(!mp.has(key))mp.set(key,x)}state.news=[...mp.values()].slice(0,150);state.newsAt=nowDate();persist();toast(`뉴스 ${results.length}건 갱신`)}else if(manual)toast('뉴스 RSS를 받아오지 못했어. 원문 검색 링크를 이용해 줘.');
+ newsInProgress=false;btn.disabled=false;byId('newsStatus').textContent=`${state.newsAt?'마지막 갱신 '+state.newsAt:'갱신 전'} · 이번 요청 ${results.length}건 · 실패 ${errs}개 피드`;renderNews()}
+function setNewsCat(cat){newsCat=cat;document.querySelectorAll('[data-cat]').forEach(e=>e.classList.toggle('active',e.dataset.cat===cat));renderNews()}
+function renderNews(){let qs=newsQueries(calcStocks());byId('newsStatus').textContent=state.newsAt?'마지막 성공 조회: '+state.newsAt+' · 앱을 열면 하루 한 번 재확인':'뉴스 아직 조회 전';byId('newsQueryLinks').innerHTML=qs.length?`<div class="card" style="padding:12px"><div class="label">실시간 원문 검색 링크 (RSS 실패 시에도 사용 가능)</div>${qs.filter(x=>x.cat==='기업 직접').map(q=>`<div style="padding-top:8px"><a target="_blank" rel="noopener noreferrer" href="${esc(newsWebUrl(q.q,q.us))}">↗ ${esc(q.name)} 최신 뉴스 검색</a></div>`).join('')}</div>`:'';let data=state.news.filter(x=>newsCat==='전체'||x.category===newsCat);byId('newsList').innerHTML=data.map(a=>`<article class="newsitem"><div class="stbar"><span class="tag">${esc(a.category)}</span><span class="date">${esc(a.published)}</span></div><h3>${esc(a.title)}</h3><div class="hint">${esc(a.ticker)} · RSS 발췌/제목</div><p>${esc(a.summary)}</p><div class="impact">확인할 변수: ${esc(a.impact)}</div><div style="margin-top:10px"><a href="${esc(/^https?:\/\//i.test(a.url||'')?a.url:'#')}" target="_blank" rel="noopener noreferrer">원문 기사 보기 ↗</a></div></article>`).join('')||`<div class="empty">${qs.length?'RSS 뉴스가 없거나 무료 조회 서비스가 응답하지 않았어. 위의 원문 검색 링크를 이용해 줘.':'보유 종목을 등록하면 뉴스 링크가 나타나.'}</div>`}
+function exportData(){let json=JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2),blob=new Blob([json],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`stock_monitor_backup_${nowDate()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('JSON 백업 파일 저장 요청 완료')}
+async function importData(ev){let file=ev.target.files?.[0];if(!file)return;try{const raw=await file.text(),data=StockCore.normalize(JSON.parse(raw),deviceId(),true);validateData(data);if(!confirm(`매수 ${data.buys.length}건, 매도 ${data.sells.length}건으로 현재 데이터를 교체할까요? OneDrive 연결 시에는 변경 내용이 동기화될 수 있어. 기존 기록을 먼저 JSON으로 백업해.`))return;let ids=[...data.buys,...data.sells].map(r=>Number(r.id)).filter(Number.isFinite);state={...init(),...data,prices:data.prices||{},news:data.news||[],seq:Math.max(Number(data.seq)||1,1)};persist();renderHome();renderPrices();renderNews();switchTab('home');toast('JSON 거래기록 가져오기 완료')}catch(e){alert('파일을 읽지 못했어: '+e.message)}finally{ev.target.value=''}}
+function resetAll(){if(!confirm('모든 매수·매도·뉴스 기록을 지울까? 되돌릴 수 없어.'))return;if(!confirm('마지막 확인: JSON 백업을 해 두었어?'))return;state={...init(),deletedBuyIds:[...new Set([...(state.deletedBuyIds||[]),...state.buys.map(x=>String(x.id))])],deletedSellIds:[...new Set([...(state.deletedSellIds||[]),...state.sells.map(x=>String(x.id))])]};persist();renderHome();renderPrices();renderNews();toast('거래 삭제를 기록했어 · 연결되면 OneDrive에도 적용됩니다')}
+function loadDemo(){if(state.buys.length&&!confirm('현재 기록이 있어. 기존 기록에 데모 거래를 추가할까?'))return;let d=nowDate(),next=()=>newTradeId();const a=next(),b=next(),c=next();state.buys.push({id:a,market:'US',ticker:'RKLB',company_name:'Rocket Lab',buy_date:'2026-10-01',quantity:10,unit_price:70,fee:0,buy_fx:1300},{id:b,market:'US',ticker:'RKLB',company_name:'Rocket Lab',buy_date:'2026-10-05',quantity:5,unit_price:90,fee:0,buy_fx:1320},{id:c,market:'KOSPI',ticker:'005930.KS',company_name:'삼성전자',buy_date:'2026-10-03',quantity:2,unit_price:80000,fee:0,buy_fx:null});state.sells.push({id:next(),buy_id:a,sale_date:'2026-10-10',quantity:3,unit_price:85,fee:0,sell_fx:1380});state.prices['RKLB']={price:80,time:'데모용 가상 시세'},state.prices['005930.KS']={price:85000,time:'데모용 가상 시세'};state.currentFx=1400;state.fxUpdatedAt=new Date().toISOString();persist();renderHome();renderPrices();switchTab('home');toast('가상 거래 데이터를 추가했어 (실제 시세 아님)')}
+function boot(){load();setupCatalog();byId('buyDate').value=nowDate();byId('sellDate').value=nowDate();renderHome();renderPrices();renderNews();renderStorage();if(state.buys.length&&state.newsAt!==nowDate())setTimeout(()=>updateNews(false),700)}
+// 초기화는 sync.js에서 계정 로그인 처리를 연결한 후 실행합니다.
+
+</script>
+<script>
+/* Stock Monitor OneDrive v4 — 안전한 브라우저 OAuth(PKCE), Microsoft Graph 앱 전용 폴더 동기화.
+ * 사용자 Client ID 필요, client_secret 절대 사용 금지. HTTPS 또는 localhost에서만 로그인.
+ * 액세스 토큰/갱신 토큰은 sessionStorage에만 저장, 사용자 거래 내역은 로컬 + OneDrive.
+ * 기기마다 독립된 replica-*.json 파일을 업로드하여 서로의 파일을 덮어쓰지 않음.
+ */
+'use strict';
+const OD_CONFIG='stock-monitor-onedrive-client-id';
+const OD_DEVICE='stock-monitor-onedrive-device-id';
+const OD_SESSION='stock-monitor-onedrive-token-v4';
+const OD_PENDING='stock-monitor-onedrive-pkce-v4';
+const OD_BASE='https://graph.microsoft.com/v1.0';
+const OD_AUTH='https://login.microsoftonline.com/consumers/oauth2/v2.0';
+const OD_SCOPE='Files.ReadWrite.AppFolder offline_access openid profile';
+const OD_REPLICA_PREFIX='replica-';
+let odSyncTimer=null, odSyncBusy=false, odRepeat=false, odSyncAt='', odSyncError='', odLoginInfo='';
+function deviceId(){
+  let id=localStorage.getItem(OD_DEVICE);
+  if(!id){id=(crypto.randomUUID?crypto.randomUUID():('device-'+Date.now()+'-'+Math.random().toString(36).slice(2)));localStorage.setItem(OD_DEVICE,id)}
+  return id;
+}
+function newTradeId(){return 'trade:'+deviceId()+':'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}
+function saveLocalOnly(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOk=true}catch(e){storageOk=false;toast('로컬 저장이 실패했습니다. JSON 백업을 꼭 만들어 주세요.')}renderStorage()}
+function oaConfig(){return (localStorage.getItem(OD_CONFIG)||'').trim()}
+function oaSession(){try{return JSON.parse(sessionStorage.getItem(OD_SESSION)||'null')}catch{return null}}
+function oaSetSession(v){if(v)sessionStorage.setItem(OD_SESSION,JSON.stringify(v));else sessionStorage.removeItem(OD_SESSION)}
+function oaSecure(){return (location.protocol==='https:' || (location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname))) && !!crypto.subtle}
+function oaRedirect(){return location.origin+location.pathname}
+function oaStatus(s,error=false){odSyncError=error?s:'';odLoginInfo=s;let e=byId('odStatus');if(e){e.textContent=s;e.className=error?'alert':'hint'}let l=byId('odSyncLast');if(l)l.textContent=odSyncAt?'마지막 동기화 '+new Date(odSyncAt).toLocaleString('ko-KR'):'아직 완료된 동기화 없음'}
+function oaRefreshUI(){
+  const id=byId('odClientId');if(id&&document.activeElement!==id)id.value=oaConfig();
+  const url=byId('odRedirect');if(url)url.textContent=oaRedirect();
+  const secure=byId('odSecure');if(secure)secure.textContent=oaSecure()?'HTTPS 환경: OneDrive 로그인 사용 가능':'파일 실행/HTTP 환경: OneDrive 로그인 불가. HTTPS 배포 필요';
+  let t=oaSession();
+  if(t?.access_token){oaStatus(odSyncError||odLoginInfo||`Microsoft 로그인됨 · 거래기록 ${state.buys.length}건`,!!odSyncError)}
+  else if(odLoginInfo)oaStatus(odLoginInfo,!!odSyncError);
+  else oaStatus('OneDrive 미연결 · 기기 내 기록은 계속 저장됩니다.');
+}
+function oaSaveClientId(){
+  const id=byId('odClientId').value.trim();
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)){alert('Microsoft 앱 등록에서 발급된 Client ID(GUID)를 입력하세요.');return;}
+  if(oaConfig()!==id){oaSetSession(null);localStorage.setItem(OD_CONFIG,id)}
+  oaRefreshUI();toast('Client ID를 이 기기에 저장했습니다. 계정 로그인은 별도입니다.');
+}
+function oaRandom(bytes=32){const b=crypto.getRandomValues(new Uint8Array(bytes));return Array.from(b,x=>x.toString(16).padStart(2,'0')).join('')}
+function oaB64url(bytes){let str='';bytes.forEach(x=>str+=String.fromCharCode(x));return btoa(str).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_')}
+async function oaLogin(){
+  const clientId=oaConfig();if(!clientId){alert('먼저 Microsoft Client ID를 저장해 주세요.');return}
+  if(!oaSecure()){alert('OneDrive 로그인은 HTTPS에서 배포한 앱 또는 localhost에서만 가능합니다. HTML 파일을 직접 여는 방식은 지원하지 않습니다.');return}
+  const verifier=oaB64url(crypto.getRandomValues(new Uint8Array(32)));
+  const challenge=oaB64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
+  const nonce=oaRandom(24), redirect=oaRedirect();
+  sessionStorage.setItem(OD_PENDING,JSON.stringify({verifier,state:nonce,clientId,redirect,createdAt:Date.now()}));
+  const q=new URLSearchParams({client_id:clientId,response_type:'code',redirect_uri:redirect,response_mode:'query',scope:OD_SCOPE,
+     code_challenge:challenge,code_challenge_method:'S256',state:nonce,prompt:'select_account'});
+  // 사용자가 Microsoft 공식 도메인에서 직접 로그인합니다. 암호는 이 앱에 입력하지 않습니다.
+  location.assign(`${OD_AUTH}/authorize?${q}`);
+}
+async function oaExchange(fields){
+  const res=await fetch(`${OD_AUTH}/token`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fields)});
+  const j=await res.json().catch(()=>({}));if(!res.ok||!j.access_token)throw Error(`Microsoft 로그인/갱신 실패 (${res.status}): ${String(j.error_description||j.error||'응답 오류').slice(0,200)}`);
+  return j;
+}
+function oaSaveToken(j,prior=null){
+  const next={access_token:j.access_token,refresh_token:j.refresh_token||prior?.refresh_token||'',expires_at:Date.now()+Math.max(60,Number(j.expires_in)||300)*1000-60000};
+  oaSetSession(next);return next;
+}
+async function oaHandleRedirect(){
+  const params=new URLSearchParams(location.search);
+  if(!params.has('code')&&!params.has('error'))return;
+  const p=JSON.parse(sessionStorage.getItem(OD_PENDING)||'null');
+  try{
+    if(params.has('error'))throw Error(`Microsoft 로그인 취소/실패: ${params.get('error_description')||params.get('error')}`);
+    if(!p||p.state!==params.get('state')||p.redirect!==oaRedirect()||Date.now()-p.createdAt>600000)throw Error('로그인 보안 검증(PKCE state)이 실패했습니다. 다시 연결하세요.');
+    const j=await oaExchange({client_id:p.clientId,grant_type:'authorization_code',code:params.get('code'),redirect_uri:p.redirect,code_verifier:p.verifier,scope:OD_SCOPE});
+    oaSaveToken(j);oaStatus('Microsoft 로그인 성공 · OneDrive 데이터 확인 중');
+  }catch(e){oaStatus(e.message,true)}
+  finally{
+    sessionStorage.removeItem(OD_PENDING);
+    // 인증 코드를 주소창/브라우저 히스토리에 남기지 않습니다.
+    history.replaceState({},document.title,location.pathname+location.hash);
+  }
+}
+async function oaToken(){
+  let tok=oaSession();if(!tok)throw Error('Microsoft 로그인이 필요합니다.');
+  if(tok.access_token&&tok.expires_at>Date.now()+5000)return tok.access_token;
+  if(!tok.refresh_token){oaSetSession(null);throw Error('로그인 세션 만료 · Microsoft 계정으로 다시 로그인하세요.')}
+  const j=await oaExchange({client_id:oaConfig(),grant_type:'refresh_token',refresh_token:tok.refresh_token,scope:OD_SCOPE});
+  return oaSaveToken(j,tok).access_token;
+}
+async function oaGraph(path,opts={}){
+  const target=path.startsWith('https://')?path:OD_BASE+path;
+  if(new URL(target).origin!==new URL(OD_BASE).origin)throw Error('Graph 이외의 서버에는 로그인 토큰을 전송하지 않습니다.');
+  const headers={Authorization:'Bearer '+await oaToken(),...(opts.headers||{})};
+  const resp=await fetch(target,{...opts,headers,redirect:'follow'});
+  if(resp.status===404&&opts.allow404)return null;
+  if(!resp.ok){let detail='';try{let x=await resp.json();detail=x?.error?.message||''}catch{}throw Error(`OneDrive API ${resp.status}: ${detail.slice(0,180)}`)}
+  return resp;
+}
+function oaFileName(){return OD_REPLICA_PREFIX+deviceId().replace(/[^a-zA-Z0-9-]/g,'')+'.json'}
+async function oaList(){
+  // 첫 접근 시 Microsoft Graph가 앱 전용 폴더를 자동 생성하게 함.
+  await oaGraph('/me/drive/special/approot');
+  let url='/me/drive/special/approot/children?$top=200&$select=id,name,size,eTag';const out=[];let pages=0;
+  while(url&&pages++<10){
+    const data=await (await oaGraph(url)).json();
+    for(const item of data.value||[])if(item.name?.startsWith(OD_REPLICA_PREFIX)&&item.name.endsWith('.json'))out.push(item);
+    url=data['@odata.nextLink']||'';
+  }
+  if(pages>=10||out.length>100)throw Error('동기화 파일이 너무 많습니다. 안전을 위해 중단했습니다.');
+  return out;
+}
+async function oaRead(item){
+  if(item.size>3_000_000)throw Error(`OneDrive 거래 기록 파일이 너무 큽니다: ${item.name}`);
+  // Microsoft 공식 문서: 브라우저에서 Graph /content는 302 리다이렉트 때문에 CORS가 실패합니다.
+  // 먼저 로그인 토큰으로 파일의 일회성 downloadUrl을 받고, URL에는 토큰을 붙이지 않고 직접 다운로드합니다.
+  const meta=await (await oaGraph(`/me/drive/items/${encodeURIComponent(item.id)}?$select=id,name,@microsoft.graph.downloadUrl`)).json();
+  const url=meta['@microsoft.graph.downloadUrl'];
+  if(!url||new URL(url).protocol!=='https:')throw Error('OneDrive 다운로드 URL을 받지 못했습니다.');
+  const resp=await fetch(url,{method:'GET',headers:{},redirect:'follow',cache:'no-store'});
+  if(!resp.ok)throw Error(`OneDrive 파일 다운로드 실패: ${resp.status}`);
+  const text=await resp.text();if(text.length>3_000_000)throw Error('동기화 파일 크기 제한 초과');
+  const raw=JSON.parse(text);
+  if(raw?.format!=='StockMonitor.OneDrive.v4')throw Error(`알 수 없는 동기화 파일: ${item.name}`);
+  const normalized=StockCore.normalize(raw,deviceId());StockCore.validate(normalized);
+  return normalized;
+}
+async function oaWrite(snapshot){
+  const data=JSON.stringify({...StockCore.payload(snapshot),device:deviceId(),updatedAt:new Date().toISOString()});
+  const path=`/me/drive/special/approot:/${encodeURIComponent(oaFileName())}:/content`;
+  // 기기별 파일을 사용하므로 다른 기기의 거래 파일을 덮어쓰지 않습니다.
+  await oaGraph(path,{method:'PUT',headers:{'Content-Type':'application/json;charset=utf-8'},body:data});
+}
+function oaMergeIntoState(incoming){
+  // 네트워크 왕복 중 추가된 거래도 반드시 현재 state와 다시 병합합니다.
+  const merged=StockCore.union(StockCore.payload(state),[incoming]);
+  state={...state,...merged};
+  saveLocalOnly();renderHome();renderPrices();renderNews();
+}
+async function oaSync(manual=true){
+  if(odSyncBusy){odRepeat=true;if(manual)toast('동기화 중입니다. 끝나면 한 번 더 확인합니다.');return}
+  if(!oaSession()){if(manual)alert('먼저 Microsoft 계정으로 로그인해 주세요.');return}
+  odSyncBusy=true;odSyncError='';oaStatus('OneDrive 연결 중 · 변경사항 확인 중');
+  try{
+    const remoteFiles=await oaList();const data=[];
+    for(const item of remoteFiles)data.push(await oaRead(item));
+    // 병합 전 완전성 확인: 충돌/과잉매도가 있으면 원본을 보존하고 동기화 중단.
+    const merged=StockCore.union(StockCore.payload(state),data);
+    oaMergeIntoState(merged);
+    await oaWrite(StockCore.payload(state));
+    odSyncAt=new Date().toISOString();odSyncError='';oaStatus(`동기화 완료 · 매수 ${state.buys.length}건 / 매도 ${state.sells.length}건`);
+    if(manual)toast('OneDrive 동기화 완료');
+  }catch(err){
+    oaStatus(`동기화 실패: ${err.message}`,true);
+    if(manual)alert('OneDrive 동기화 실패\n'+err.message+'\n\n기기 내 데이터는 보존됩니다. JSON 백업을 권장합니다.');
+  }finally{
+    odSyncBusy=false;oaRefreshUI();
+    if(odRepeat){odRepeat=false;setTimeout(()=>oaSync(false),1500)}
+  }
+}
+function scheduleOneDriveSync(){
+  if(!oaSession())return;
+  clearTimeout(odSyncTimer);odSyncTimer=setTimeout(()=>oaSync(false),1700);
+}
+function oaLogout(){oaSetSession(null);oaStatus('Microsoft 앱 세션에서 로그아웃했습니다 · 거래 기록은 이 기기에 남아 있습니다.');oaRefreshUI()}
+async function oaInit(){
+  boot();
+  // 기존 로컬 모바일 v1 ID를 문자열 고유 ID로 1회 변환, 누락된 환율 메타데이터 채움.
+  try{
+    state={...init(),...StockCore.normalize(state,deviceId())};
+    StockCore.validate(state);
+    saveLocalOnly();
+  }catch(e){oaStatus('로컬 데이터 검증 실패: '+e.message,true)}
+  oaRefreshUI();
+  await oaHandleRedirect();oaRefreshUI();
+  if(oaSession())setTimeout(()=>oaSync(false),500);
+  // 열어 둔 동안 약 90초 간격으로 다른 기기의 변경을 확인합니다.
+  setInterval(()=>{if(oaSession()&&!document.hidden)oaSync(false)},90_000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&oaSession())oaSync(false)});
+  // 단일 HTML 버전: 별도 sw.js 없음. HTTPS에서 OneDrive 로그인은 정상 동작합니다.
+}
+// v4.1: 메인 화면의 수동 저장 버튼.
+// 이전 버전처럼 매수/매도 입력 시 자동저장도 그대로 유지합니다.
+async function quickSaveNow(){
+  const button=byId('quickSaveBtn');
+  const message=byId('quickSaveStatus');
+  button.disabled=true;
+  try{
+    // JSON 문자열로 만들어 브라우저 로컬 저장소에 보관
+    localStorage.setItem(KEY, JSON.stringify(state));
+    storageOk=true;
+    renderStorage();
+    message.textContent='이 기기에 저장 완료 · '+new Date().toLocaleString('ko-KR');
+
+    if(typeof oaSession==='function' && oaSession()){
+      message.textContent+=' · OneDrive 동기화 확인 중';
+      // 동기화 결과 안내는 oaSync 내부에서 정확하게 표시함
+      await oaSync(true);
+      message.textContent=odSyncError
+        ?'기기 저장 완료 · OneDrive 동기화 실패 (설정에서 오류 확인)'
+        :'기기 저장 완료 · OneDrive 동기화 결과는 설정에서 확인';
+    }else{
+      toast('기기에 저장 완료 · OneDrive는 아직 연결되지 않았어요.');
+    }
+  }catch(error){
+    storageOk=false;
+    renderStorage();
+    message.textContent='저장 실패 · 설정에서 JSON 백업을 시도하세요.';
+    alert('기기에 저장하지 못했습니다: '+error.message);
+  }finally{
+    button.disabled=false;
+  }
+}
+
+// v4.1: 메인 화면에서도 뉴스 탭과 같은 업데이트 기능을 사용.
+// 현재가·환율 자동 갱신 기능은 포함되어 있지 않습니다.
+function quickUpdateNews(){
+  updateNews(true);
+  switchTab('news');
+}
+
+oaInit();
+
+</script></body></html>
